@@ -1,0 +1,21 @@
+Thank you for installing {{ .Chart.Name }}.
+
+Your release is named {{ .Release.Name }}.
+
+To learn more about the release, try:
+
+  $ helm status {{ .Release.Name }}
+  $ helm get all {{ .Release.Name }}
+
+The agent is accessible at:
+  http://{{ include "agent.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }}
+
+Configuration:
+- Mode: {{ .Values.mode }}
+- Agent Replicas: {{ .Values.agent.replicas }}
+{{- if eq .Values.mode "full" }}
+- vLLM Enabled: Yes
+- Model: {{ .Values.vllm.model }}
+{{- else }}
+- vLLM Enabled: No (lightweight mode)
+{{- end }}

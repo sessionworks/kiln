@@ -1,0 +1,45 @@
+mode: lightweight  # lightweight | full
+
+agent:
+  image: agent:latest
+  replicas: 1
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+vllm:
+  enabled: false
+  image: vllm/vllm-openai:latest
+  model: Qwen/Qwen2.5-Coder-7B-Instruct
+  gpu:
+    enabled: true
+    count: 1
+  resources:
+    requests:
+      nvidia.com/gpu: 1
+    limits:
+      nvidia.com/gpu: 1
+    cpu: 2000m
+    memory: 8Gi
+
+service:
+  type: ClusterIP
+  port: 8000
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
